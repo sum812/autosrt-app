@@ -85,3 +85,25 @@ export const srt = {
       body: JSON.stringify(input),
     }),
 };
+
+// ─── Payment ─────────────────────────────────────────────────────────────────
+
+export type SrtPlan = "srt_pro_monthly" | "srt_pro_6m";
+
+export const AUTOSRT_PLAN_CONFIG: Record<SrtPlan, { label: string; amount: number }> = {
+  srt_pro_monthly: { label: "Pro Tháng",   amount: 79_000  },
+  srt_pro_6m:      { label: "Pro 6 Tháng", amount: 399_000 },
+};
+
+export const payment = {
+  create: (plan: SrtPlan) =>
+    request<{
+      order_code: string;
+      qr_url: string;
+      amount: number;
+      bank_info: { bank: string; account: string; content: string };
+    }>("/payment/create-autosrt", {
+      method: "POST",
+      body: JSON.stringify({ plan }),
+    }),
+};
